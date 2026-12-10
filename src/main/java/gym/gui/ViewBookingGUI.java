@@ -8,9 +8,6 @@ import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.List;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -28,7 +25,7 @@ public class ViewBookingGUI {
     private final ClassHandler classHandler;
     private final UserHandler userHandler;
     private final DefaultTableModel model = new DefaultTableModel(
-            new String[] {"Id", "Start", "End", "Level"}, 0) {
+            new String[] {"Id", "Name", "Trainer", "Time slot", "Level"}, 0) {
         @Override
         public boolean isCellEditable(int row, int column) {
             return false;
@@ -73,18 +70,11 @@ public class ViewBookingGUI {
     }
 
     public void showBookings(List<GymClass> classes, String type, int fee) {
-        List<GymClass> sorted = new ArrayList<>(classes);
-        // sort by start time (the yyyy-MM-dd HH:mm text sorts in date order)
-        Collections.sort(sorted, new Comparator<GymClass>() {
-            public int compare(GymClass a, GymClass b) {
-                return a.getStartTime().compareTo(b.getStartTime());
-            }
-        });
         model.setRowCount(0);
-        for (GymClass c : sorted) {
-            model.addRow(new Object[] {c.getClassId(), c.getStartTime(), c.getEndTime(), c.getLevel()});
+        for (GymClass c : classes) {
+            model.addRow(new Object[] {c.getClassId(), c.getName(), c.getTrainer(), c.getTimeSlot(), c.getLevel()});
         }
-        membershipLabel.setText("Membership: " + type + " - $" + fee + " / month");
+        membershipLabel.setText("Membership: " + type + " - $" + fee + " / month - Bookings: " + classes.size());
     }
 
     public void cancelBooking(int classId) {

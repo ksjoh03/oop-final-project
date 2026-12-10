@@ -16,21 +16,21 @@ public class UserHandler {
         this.users = fm.read(FILE);
     }
 
-    public boolean registerUser(String name, String id, String tier) {
-        // "admin" is reserved for the administrator login
-        if (name == null || name.isBlank() || id == null || id.isBlank() || getUser(id) != null
-                || id.equals("admin")) {
-            return false;
+    // returns the new member id, or null if the member could not be registered
+    public String registerUser(String name, String tier) {
+        if (name == null || name.isBlank()) {
+            return null;
         }
+        String id = generateMemberId();
         User user;
         try {
             user = new User(name, id, tier);
         } catch (IllegalArgumentException e) {
-            return false;
+            return null;
         }
         addToList(user);
         saveUsers();
-        return true;
+        return id;
     }
 
     public List<User> getUsers() {
@@ -59,5 +59,16 @@ public class UserHandler {
 
     private void addToList(User user) {
         users.add(user);
+    }
+
+    // gives the next free id: m001, m002, m003, ...
+    private String generateMemberId() {
+        int number = users.size() + 1;
+        String id = "m" + String.format("%03d", number);
+        while (getUser(id) != null) {
+            number++;
+            id = "m" + String.format("%03d", number);
+        }
+        return id;
     }
 }

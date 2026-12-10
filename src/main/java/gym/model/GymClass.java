@@ -8,17 +8,19 @@ public class GymClass implements Serializable {
     private static int nextId = 1;
 
     private final int classId;
-    private final String startTime; // "yyyy-MM-dd HH:mm"
-    private final String endTime;   // "yyyy-MM-dd HH:mm"
-    private final int size;
-    private final String level;
+    private final String name;
+    private final String trainer;
+    private final String timeSlot; // weekly slot, for example "Mon 18:00"
+    private final int capacity;
+    private final String level;    // "Standard" or "Premium"
     private int bookedCount;
 
-    public GymClass(String startTime, String endTime, int size, String level) {
+    public GymClass(String name, String trainer, String timeSlot, int capacity, String level) {
         this.classId = nextId++;
-        this.startTime = startTime;
-        this.endTime = endTime;
-        this.size = size;
+        this.name = name;
+        this.trainer = trainer;
+        this.timeSlot = timeSlot;
+        this.capacity = capacity;
         this.level = level;
     }
 
@@ -27,7 +29,7 @@ public class GymClass implements Serializable {
     }
 
     public boolean isFull() {
-        return bookedCount >= size;
+        return bookedCount >= capacity;
     }
 
     public void incrementCount() {
@@ -44,16 +46,20 @@ public class GymClass implements Serializable {
         return classId;
     }
 
-    public String getStartTime() {
-        return startTime;
+    public String getName() {
+        return name;
     }
 
-    public String getEndTime() {
-        return endTime;
+    public String getTrainer() {
+        return trainer;
     }
 
-    public int getSize() {
-        return size;
+    public String getTimeSlot() {
+        return timeSlot;
+    }
+
+    public int getCapacity() {
+        return capacity;
     }
 
     public String getLevel() {

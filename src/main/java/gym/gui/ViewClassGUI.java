@@ -6,8 +6,6 @@ import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.List;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -23,7 +21,7 @@ public class ViewClassGUI {
     private final String memberId;
     private final ClassHandler classHandler;
     private final DefaultTableModel model = new DefaultTableModel(
-            new String[] {"Id", "Start", "End", "Level", "Size", "Booked"}, 0) {
+            new String[] {"Id", "Name", "Trainer", "Time slot", "Level", "Enrollment"}, 0) {
         @Override
         public boolean isCellEditable(int row, int column) {
             return false;
@@ -74,16 +72,11 @@ public class ViewClassGUI {
 
     public void display() {
         List<GymClass> classes = classHandler.getClasses();
-        // sort by start time (the yyyy-MM-dd HH:mm text sorts in date order)
-        Collections.sort(classes, new Comparator<GymClass>() {
-            public int compare(GymClass a, GymClass b) {
-                return a.getStartTime().compareTo(b.getStartTime());
-            }
-        });
         model.setRowCount(0);
         for (GymClass c : classes) {
-            model.addRow(new Object[] {c.getClassId(), c.getStartTime(), c.getEndTime(),
-                    c.getLevel(), c.getSize(), c.getBookedCount()});
+            // enrollment is shown as booked / capacity, for example 3/10
+            model.addRow(new Object[] {c.getClassId(), c.getName(), c.getTrainer(), c.getTimeSlot(),
+                    c.getLevel(), c.getBookedCount() + "/" + c.getCapacity()});
         }
     }
 
@@ -102,8 +95,9 @@ public class ViewClassGUI {
         if (result) {
             JOptionPane.showMessageDialog(frame, "Booked successfully.");
         } else {
-            JOptionPane.showMessageDialog(frame, "Could not book this class (it may be full, overlap with another booking, "
-                    + "already be booked, or exceed your membership limit).");
+            JOptionPane.showMessageDialog(frame, "Could not book this class. It may be full, already booked, "
+                    + "at the same time as another booking, a Premium class your membership "
+                    + "cannot book, or over your booking limit.");
         }
     }
 

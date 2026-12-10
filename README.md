@@ -24,47 +24,49 @@ java -cp out gym.App
 | ------- | ------------- | ---------- |
 | `admin` | Administrator | -          |
 | `m001`  | Alex Kim      | Basic      |
-| `m002`  | Sam Lee       | Plus       |
+| `m002`  | Sam Lee       | Premium    |
 
-No password is needed. On the first run, three classes are created, with dates relative to that day:
+No password is needed. On the first run, five classes are created:
 
-| Id  | When                    | Level        | Size | Purpose                |
-| --- | ----------------------- | ------------ | ---- | ---------------------- |
-| 1   | Tomorrow 10:00-11:00    | Beginner     | 10   |                        |
-| 2   | Tomorrow 10:30-11:30    | Intermediate | 10   | Overlaps class 1       |
-| 3   | In two days 18:00-19:00 | Advanced     | 1    | Full after one booking |
+| Id | Name     | Trainer | Time slot | Level    | Capacity | Purpose                                 |
+| -- | -------- | ------- | --------- | -------- | -------- | --------------------------------------- |
+| 1  | Yoga     | Kim     | Mon 18:00 | Standard | 10       |                                         |
+| 2  | Spinning | Lee     | Mon 18:00 | Standard | 10       | Same time slot as Yoga                  |
+| 3  | Pilates  | Park    | Wed 07:00 | Premium  | 1        | Premium only, full after one booking    |
+| 4  | Boxing   | Choi    | Fri 19:00 | Standard | 10       | With Yoga, reaches the Basic limit of 2 |
+| 5  | Zumba    | Jung    | Sat 10:00 | Standard | 10       | A third booking for a Basic member      |
 
-To reseed, close the application, delete the `data/` folder and start it again.
+To reseed, close the application, delete the `data/` folder and start it again. Delete it also after updating from an older version, because the old data files can't be loaded.
 
 ## Use cases
 
-| Use case         | Actor                 | Where to click                                         |
-| ---------------- | --------------------- | ------------------------------------------------------ |
-| View Classes     | Member, Administrator | Log in, then **View classes**                          |
-| Register Member  | Administrator         | **Register member**, fill in the form, **Register**    |
-| Add Class        | Administrator         | **Add class**, fill in the form, **Submit**            |
-| Remove Class     | Administrator         | **View classes**, select a row, **Remove**             |
-| Book Class       | Member                | **View classes**, select a row, **Book**               |
-| Cancel Booking   | Member                | **View my bookings**, select a row, **Cancel booking** |
-| View My Bookings | Member                | **View my bookings**                                   |
+| Use case         | Actor                 | Where to click                                                                                 |
+| ---------------- | --------------------- | ---------------------------------------------------------------------------------------------- |
+| View Classes     | Member, Administrator | Log in, then **View classes**                                                                  |
+| Register Member  | Administrator         | **Register member**, enter a name, pick a membership, **Register**; the new member id is shown |
+| Add Class        | Administrator         | **Add class**, enter name, trainer and capacity, pick day, time and level, **Submit**          |
+| Remove Class     | Administrator         | **View classes**, select a row, **Remove**                                                     |
+| Book Class       | Member                | **View classes**, select a row, **Book**                                                       |
+| Cancel Booking   | Member                | **View my bookings**, select a row, **Cancel booking**                                         |
+| View My Bookings | Member                | **View my bookings**                                                                           |
 
 An open window does not refresh when data changes in another window; reopen it to see the latest data.
 
 ## Business rules
 
-- Each membership limits the number of classes a member can have booked at once:
+- Each membership has a monthly fee, a limit on how many classes can be booked at once, and the class levels it can book:
 
-  | Membership | Monthly fee | Booking limit |
-  | ---------- | ----------- | ------------- |
-  | Basic      | $30         | 4             |
-  | Plus       | $50         | 8             |
-  | Premium    | $80         | 20            |
+  | Membership | Monthly fee | Booking limit | Bookable class levels |
+  | ---------- | ----------- | ------------- | --------------------- |
+  | Basic      | $30         | 2             | Standard              |
+  | Plus       | $45         | 4             | Standard              |
+  | Premium    | $70         | 6             | Standard, Premium     |
 
-- A member cannot book the same class twice, or two classes that overlap in time.
-- A class cannot be booked once it has reached its capacity.
+- The monthly fee is shown to the member and the administrator, but it is not charged by the system.
+- A booking is rejected if the class is full, the member has reached their booking limit, the class level is not available to their membership, the member has already booked the class, or the member already has a booking in the same time slot.
 - Removing a class also cancels every booking for it.
-- Member ids are unique, and the id `admin` is reserved for the administrator.
-- Class times use the format `yyyy-MM-dd HH:mm`; the end must be after the start, the size must be positive and the level must not be empty.
+- Classes use fixed weekly time slots (for example `Mon 18:00`) chosen from drop-down menus. The name and trainer must not be empty and the capacity must be a positive number.
+- The system assigns each new member a unique id (`m001`, `m002`, ...). The administrator logs in with the fixed id `admin`.
 
 ## Project structure
 

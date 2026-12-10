@@ -22,4 +22,7 @@ public abstract class Membership implements Serializable {
     }
 
     public abstract String getType();
+
+    // only Premium members can book Premium classes
+    public abstract boolean canBookPremium();
 }

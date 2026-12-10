@@ -47,6 +47,10 @@ public class User implements Serializable {
     }
 
     public boolean canBook(GymClass gymClass) {
+        // Basic and Plus members can only book Standard classes
+        if (gymClass.getLevel().equals("Premium") && !membership.canBookPremium()) {
+            return false;
+        }
         return !bookedClassIds.contains(gymClass.getClassId())
                 && bookedClassIds.size() < membership.getMaxBookings();
     }

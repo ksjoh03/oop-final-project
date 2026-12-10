@@ -3,14 +3,11 @@ package gym.handler;
 import gym.io.FileManager;
 import gym.model.GymClass;
 import gym.model.User;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
 public class ClassHandler {
     private static final String FILE = "classes.dat";
-    private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
     private final FileManager fm;
     private final UserHandler uh;
@@ -46,19 +43,15 @@ public class ClassHandler {
         return booked;
     }
 
-    public boolean addClass(String startTime, String endTime, int size, String level) {
-        if (startTime == null || endTime == null || size <= 0 || level == null || level.isBlank()) {
+    public boolean addClass(String name, String trainer, String day, String time, int capacity, String level) {
+        if (name == null || name.isBlank() || trainer == null || trainer.isBlank() || capacity <= 0) {
             return false;
         }
-        try {
-            if (!parse(endTime).isAfter(parse(startTime))) {
-                return false;
-            }
-        } catch (Exception e) {
-            // the time was not in yyyy-MM-dd HH:mm format
+        if (!level.equals("Standard") && !level.equals("Premium")) {
             return false;
         }
-        addToList(new GymClass(startTime, endTime, size, level));
+        String timeSlot = day + " " + time; // for example "Mon 18:00"
+        addToList(new GymClass(name, trainer, timeSlot, capacity, level));
         fm.save(FILE, classes);
         return true;
     }
@@ -119,21 +112,13 @@ public class ClassHandler {
         }
     }
 
+    // true if the member already has a booking in the same weekly time slot
     private boolean checkConflict(User user, GymClass gymClass) {
-        LocalDateTime start = parse(gymClass.getStartTime());
-        LocalDateTime end = parse(gymClass.getEndTime());
         for (GymClass other : getBookedClasses(user.getBookings())) {
-            LocalDateTime otherStart = parse(other.getStartTime());
-            LocalDateTime otherEnd = parse(other.getEndTime());
-            // two classes overlap if each one starts before the other ends
-            if (start.isBefore(otherEnd) && otherStart.isBefore(end)) {
+            if (other.getTimeSlot().equals(gymClass.getTimeSlot())) {
                 return true;
             }
         }
         return false;
-    }
-
-    private LocalDateTime parse(String time) {
-        return LocalDateTime.parse(time, TIME_FORMAT);
     }
 }
