@@ -73,14 +73,14 @@ public class ClassHandler {
     public boolean bookClass(String memberId, int classId) {
         User user = uh.getUser(memberId);
         GymClass gymClass = findClass(classId);
-        if (user == null || gymClass == null || gymClass.isFull()
-                || !user.canBook(gymClass) || checkConflict(user, gymClass)) {
+        if (user == null || gymClass == null || checkConflict(user, gymClass)
+                || gymClass.isFull() || !user.canBook(gymClass)) {
             return false;
         }
         gymClass.incrementCount();
         user.addBooking(classId);
-        fm.save(FILE, classes);
         uh.saveUsers();
+        fm.save(FILE, classes);
         return true;
     }
 
@@ -91,9 +91,9 @@ public class ClassHandler {
             return false;
         }
         user.removeBooking(classId);
+        uh.saveUsers();
         gymClass.decrementCount();
         fm.save(FILE, classes);
-        uh.saveUsers();
         return true;
     }
 

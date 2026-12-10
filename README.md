@@ -21,25 +21,25 @@ java -cp out gym.App
 ## Login ids and sample data
 
 | Id      | Who           | Membership |
-|---------|---------------|------------|
+| ------- | ------------- | ---------- |
 | `admin` | Administrator | -          |
 | `m001`  | Alex Kim      | Basic      |
 | `m002`  | Sam Lee       | Plus       |
 
 No password is needed. On the first run, three classes are created, with dates relative to that day:
 
-| Id | When                    | Level        | Size | Purpose                    |
-|----|-------------------------|--------------|------|----------------------------|
-| 1  | Tomorrow 10:00-11:00    | Beginner     | 10   |                            |
-| 2  | Tomorrow 10:30-11:30    | Intermediate | 10   | Overlaps class 1           |
-| 3  | In two days 18:00-19:00 | Advanced     | 1    | Full after one booking     |
+| Id  | When                    | Level        | Size | Purpose                |
+| --- | ----------------------- | ------------ | ---- | ---------------------- |
+| 1   | Tomorrow 10:00-11:00    | Beginner     | 10   |                        |
+| 2   | Tomorrow 10:30-11:30    | Intermediate | 10   | Overlaps class 1       |
+| 3   | In two days 18:00-19:00 | Advanced     | 1    | Full after one booking |
 
 To reseed, close the application, delete the `data/` folder and start it again.
 
 ## Use cases
 
 | Use case         | Actor                 | Where to click                                         |
-|------------------|-----------------------|--------------------------------------------------------|
+| ---------------- | --------------------- | ------------------------------------------------------ |
 | View Classes     | Member, Administrator | Log in, then **View classes**                          |
 | Register Member  | Administrator         | **Register member**, fill in the form, **Register**    |
 | Add Class        | Administrator         | **Add class**, fill in the form, **Submit**            |
@@ -55,7 +55,7 @@ An open window does not refresh when data changes in another window; reopen it t
 - Each membership limits the number of classes a member can have booked at once:
 
   | Membership | Monthly fee | Booking limit |
-  |------------|-------------|---------------|
+  | ---------- | ----------- | ------------- |
   | Basic      | $30         | 4             |
   | Plus       | $50         | 8             |
   | Premium    | $80         | 20            |
@@ -77,7 +77,6 @@ src/main/java/gym/
   io/              FileManager: loading and saving lists
   gui/             the Swing windows: login, member, administrator, class list,
                    booking list, add class and register member
-docs/DESIGN.md     design notes
 ```
 
 ## Data storage
